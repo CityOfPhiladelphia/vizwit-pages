@@ -10,15 +10,15 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5a04b8d39202605970a7457
 [
   [
     {
-		"title": "Document date",
-		"description": "The monthly number of document transactions.",
-		"chartType": "datetime",
-		"provider": "carto",
-		"domain": "phl.carto.com",
-		"dataset": "RTT_SUMMARY",
-		"groupBy": "date_trunc('month',display_date)",
-		"triggerField": "display_date",
-	  "baseFilters": [
+      "title": "Document date",
+      "description": "The monthly number of document transactions.",
+      "chartType": "datetime",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "rtt_summary",
+      "groupBy": "date_trunc('month',display_date)",
+      "triggerField": "display_date",
+      "baseFilters": [
         {
           "field": "display_date",
           "expression": {
@@ -32,41 +32,41 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5a04b8d39202605970a7457
             "type": "<=",
             "value": "1/1/2050"
           }
-        }	
+        }
       ]
     }
   ],
   [
     {
-		"title":  "ZIP Code",
-    "description": "The number of transactions in each ZIP Code.",
-    "provider": "carto",
-    "domain": "phl.carto.com",
-    "dataset": "RTT_SUMMARY",
-    "chartType": "choropleth",
-    "groupBy": "zip_code",
-    "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
-    "boundariesLabel": "code",
-    "boundariesId": "code",
-    "baseFilters": [
-          {
-            "field": "display_date",
-            "expression": {
-              "type": ">=",
-              "value": "12/06/1999"
-            }
-         }
-       ]
-     },
-	{
-		"title": "Documents by type",
-		"description": "Shows the number of documents by type involved in the real estate transfer.",
-		"provider": "carto",
-		"domain": "phl.carto.com",
-		"dataset": "RTT_SUMMARY",
-		"chartType": "bar",
-		"groupBy": "document_type",
-	"baseFilters": [
+      "title": "ZIP Code",
+      "description": "The number of transactions in each ZIP Code.",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "RTT_SUMMARY",
+      "chartType": "choropleth",
+      "groupBy": "zip_code",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
+      "boundariesLabel": "code",
+      "boundariesId": "code",
+      "baseFilters": [
+        {
+          "field": "display_date",
+          "expression": {
+            "type": ">=",
+            "value": "12/06/1999"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Documents by type",
+      "description": "Shows the number of documents by type involved in the real estate transfer.",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "RTT_SUMMARY",
+      "chartType": "bar",
+      "groupBy": "document_type",
+      "baseFilters": [
         {
           "field": "display_date",
           "expression": {
@@ -77,30 +77,31 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5a04b8d39202605970a7457
       ]
     }
   ],
-[
-  {
-    "title": "Real estate transfers",
-    "description": "To export this table with current filters applied, click the menu icon to the right.",
-    "chartType": "table",
-    "provider": "carto",
-    "domain": "phl.carto.com",
-    "dataset": "RTT_SUMMARY",
-    "order": "display_date desc",
-    "baseFilters": [
-          {
-            "field": "display_date",
-            "expression": {
-              "type": ">=",
-              "value": "12/06/1999"
-            }
+  [
+    {
+      "title": "Real estate transfers",
+      "description": "To export this table with current filters applied, click the menu icon to the right.",
+      "chartType": "table",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "RTT_SUMMARY",
+      "order": "display_date desc",
+      "baseFilters": [
+        {
+          "field": "display_date",
+          "expression": {
+            "type": ">=",
+            "value": "12/06/1999"
           }
-        ],
-    "columnsToHide": [
-      "cartodb_id",
-      "objectid",
-      "the_geom",
-      "the_geom_webmercator"
-    ]
-	}
+        }
+      ],
+      "columnsToHide": [
+        "cartodb_id",
+        "objectid",
+        "shape",
+        "the_geom",
+        "the_geom_webmercator"
+      ]
+    }
   ]
 ]

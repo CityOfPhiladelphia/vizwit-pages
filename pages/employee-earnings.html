@@ -11,9 +11,9 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
   [
     {
       "title": "Total Base Salary by Department",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "latest_employee_earnings",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "employee_earnings",
       "chartType": "bar",
       "groupBy": "department_name",
       "triggerField": "department_name",
@@ -23,19 +23,19 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
         {
           "field": "base_salary",
           "expression": {
-          "type": "is not",
+            "type": "is not",
             "value": null
-         }
-       }
-     ]
-   }
+          }
+        }
+      ]
+    }
   ],
   [
     {
       "title": "Total QTD Overtime Gross by Department",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "latest_employee_earnings",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "employee_earnings",
       "chartType": "bar",
       "groupBy": "department_name",
       "triggerField": "department_name",
@@ -45,24 +45,25 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
         {
           "field": "overtime_gross_pay_qtd",
           "expression": {
-          "type": "is not",
+            "type": "is not",
             "value": null
-         }
-       }
-     ]
-  }
-],
+          }
+        }
+      ]
+    }
+  ],
   [
     {
       "title": "Employee Earnings",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "latest_employee_earnings",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "employee_earnings",
       "order": "base_salary desc nulls last",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator",
         "oid_"
