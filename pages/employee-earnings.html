@@ -26,6 +26,13 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
             "type": "is not",
             "value": null
           }
+        },
+        {
+          "field": "((calendar_year, quarter) = (SELECT calendar_year, quarter FROM employee_earnings ORDER BY calendar_year DESC NULLS LAST, quarter DESC NULLS LAST LIMIT 1))",
+          "expression": {
+            "type": "is",
+            "value": true
+          }
         }
       ]
     }
@@ -48,6 +55,13 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
             "type": "is not",
             "value": null
           }
+        },
+        {
+          "field": "((calendar_year, quarter) = (SELECT calendar_year, quarter FROM employee_earnings ORDER BY calendar_year DESC NULLS LAST, quarter DESC NULLS LAST LIMIT 1))",
+          "expression": {
+            "type": "is",
+            "value": true
+          }
         }
       ]
     }
@@ -60,6 +74,15 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865520583086178c4e
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "employee_earnings",
       "order": "base_salary desc nulls last",
+      "baseFilters": [
+        {
+          "field": "((calendar_year, quarter) = (SELECT calendar_year, quarter FROM employee_earnings ORDER BY calendar_year DESC NULLS LAST, quarter DESC NULLS LAST LIMIT 1))",
+          "expression": {
+            "type": "is",
+            "value": true
+          }
+        }
+      ],
       "columnsToHide": [
         "cartodb_id",
         "objectid",
