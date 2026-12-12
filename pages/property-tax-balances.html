@@ -11,24 +11,63 @@ download: https://www.opendataphilly.org/dataset/property-tax-balances
   [
     {
       "title": "Sum of Totals by Tax Period",
-      "description": "Determines the acceptable uses of the property (commercial, residential, etc.)",
+      "description": "Total property tax balances (owed and credits/overpayments) by tax period, excluding $0 balances.",
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "real_estate_tax_balances",
       "chartType": "bar",
       "aggregateFunction": "sum",
       "aggregateField": "total",
-      "groupBy": "tax_period"
+      "groupBy": "tax_period",
+      "baseFilters": [
+        {
+          "field": "total",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        },
+        {
+          "field": "total",
+          "expression": {
+            "type": "!=",
+            "value": 0
+          }
+        }
+      ]
     },
     {
       "title": "Owner",
-      "description": "Property owner",
+      "description": "Property owners with non-zero tax balances.",
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "real_estate_tax_balances",
       "chartType": "bar",
       "groupBy": "owner",
-      "limit": 100
+      "limit": 100,
+      "baseFilters": [
+        {
+          "field": "total",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        },
+        {
+          "field": "total",
+          "expression": {
+            "type": "!=",
+            "value": 0
+          }
+        },
+        {
+          "field": "owner",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        }
+      ]
     }
   ],
   [
