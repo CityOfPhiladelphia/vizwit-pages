@@ -10,8 +10,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6f5c4ae4cd66d3ff
     {
       "title": "Issue Date",
       "description": "When the Commercial Activity License was issued.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "com_act_licenses",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', issuedate)",
@@ -20,19 +20,19 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6f5c4ae4cd66d3ff
   ],
   [
     {
-    "title": "Legal Entity Type",
-    "description": "Type of Legal Entity that holds License.",
-    "provider": "carto",
-    "domain": "phl.carto.com",
-    "dataset": "com_act_licenses",
-    "chartType": "pie",
-    "groupBy": "legalentitytype"
+      "title": "Legal Entity Type",
+      "description": "Type of Legal Entity that holds License.",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "com_act_licenses",
+      "chartType": "pie",
+      "groupBy": "legalentitytype"
     },
     {
       "title": "Status",
       "description": "Status of Commercial Activity License.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "com_act_licenses",
       "chartType": "pie",
       "groupBy": "licensestatus"
@@ -42,8 +42,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6f5c4ae4cd66d3ff
     {
       "title": "Company Name",
       "description": "Name of company that holds the Commercial Activity License",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "com_act_licenses",
       "chartType": "bar",
       "groupBy": "companyname",
@@ -53,22 +53,23 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6f5c4ae4cd66d3ff
           "expression": {
             "type": "is not",
             "value": null
+          }
         }
-      }
-    ]
-  }
+      ]
+    }
   ],
   [
     {
       "title": "Commercial Activity Licenses",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "issuedate desc",
       "dataset": "com_act_licenses",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

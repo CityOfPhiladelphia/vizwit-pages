@@ -17,8 +17,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
       "title": "Dispatch Date",
       "description": "The date and time that the officer was dispatched to the scene.",
       "chartType": "datetime",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "incidents_part1_part2",
       "groupBy": "date_trunc('month', dispatch_date_time)",
       "triggerField": "dispatch_date",
@@ -28,9 +28,9 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
           "expression": {
             "type": "is not",
             "value": null
-       	 }
-       }
-     ]
+          }
+        }
+      ]
     }
   ],
   [
@@ -38,21 +38,21 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
       "title": "Location (block)",
       "description": "Location of incidents generalized by street block",
       "chartType": "bar",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "incidents_part1_part2",
       "groupBy": "location_block"
     },
     {
       "title": "Police District",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "incidents_part1_part2",
       "chartType": "choropleth",
       "groupBy": "dc_dist",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*,+LPAD(dist_num::text,2,'0')+as+dist_num_text+from+police_districts&format=geojson",
-      "boundariesLabel": "dist_num",
-      "boundariesId": "dist_num_text"
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=boundaries_district",
+      "boundariesLabel": "dist_numc",
+      "boundariesId": "dist_numc"
     }
   ],
   [
@@ -60,8 +60,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
       "title": "General Crime Category",
       "description": "Description of the generalized crime code",
       "chartType": "bar",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "incidents_part1_part2",
       "groupBy": "text_general_code"
     }
@@ -70,13 +70,14 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
     {
       "title": "Crime Incidents",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "incidents_part1_part2",
       "order": "dispatch_date_time desc",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ],
@@ -86,9 +87,9 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8
           "expression": {
             "type": "is not",
             "value": null
-       	 }
-       }
-     ]
+          }
+        }
+      ]
     }
   ]
 ]

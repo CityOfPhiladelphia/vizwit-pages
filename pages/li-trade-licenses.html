@@ -10,11 +10,11 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6e5c4ae4cd66d3ff
 ---
 [
   [
-  {
+    {
       "title": "Issue Date",
       "description": "The date the license was issued.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "trade_licenses",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', issuedate)",
@@ -34,8 +34,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6e5c4ae4cd66d3ff
     {
       "title": "License Type",
       "description": "The type of license",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "trade_licenses",
       "chartType": "bar",
       "groupBy": "licensetype"
@@ -43,8 +43,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6e5c4ae4cd66d3ff
     {
       "title": "License Status",
       "description": "License Status",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "trade_licenses",
       "chartType": "pie",
       "groupBy": "licensestatus"
@@ -54,12 +54,13 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca6e5c4ae4cd66d3ff
     {
       "title": "Trade Licenses",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "trade_licenses",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

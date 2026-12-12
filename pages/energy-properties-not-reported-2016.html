@@ -1,7 +1,7 @@
 ---
-title: Large Building Energy Benchmarking Data Properties Not Reported 2016
+title: Large Building Energy Benchmarking Data Properties Not Reported 2023
 description: |
-  <p>This dataset contains annual building and performance data for those properties which reported between years 2013 to 2016. Property data is pulled from the Office of Property Assessment. Data is self-reported by building owners using the EPA Portfolio Manager tool. This data will be updated annually.
+  <p>This dataset contains annual building and performance data for those properties which reported between years 2013 to 2023. Property data is pulled from the Office of Property Assessment. Data is self-reported by building owners using the EPA Portfolio Manager tool. This data will be updated annually.
     </p>
 download: https://www.opendataphilly.org/dataset/large-commercial-building-energy-benchmarking
 ---
@@ -10,9 +10,9 @@ download: https://www.opendataphilly.org/dataset/large-commercial-building-energ
     {
       "title": "Requested Date",
       "description": "The date when the service request was made",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "properties_not_reported_2016",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "properties_not_reported_2023",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', requested_datetime)",
       "triggerField": "requested_datetime"
@@ -21,21 +21,21 @@ download: https://www.opendataphilly.org/dataset/large-commercial-building-energ
   [
     {
       "title":  "Location",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "properties_not_reported_2016",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "properties_not_reported_2023",
       "chartType": "choropleth",
       "groupBy": "address",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code"
     },
     {
       "title": "Service Name",
       "description": "Name of the service request type",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "properties_not_reported_2016",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "properties_not_reported_2023",
       "chartType": "bar",
       "groupBy": "service_name"
     }
@@ -44,18 +44,18 @@ download: https://www.opendataphilly.org/dataset/large-commercial-building-energ
     {
       "title": "Agency Responsible",
       "description": "The department in charge of the service request",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "properties_not_reported_2016",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "properties_not_reported_2023",
       "chartType": "bar",
       "groupBy": "agency_responsible"
     },
     {
       "title": "Status",
       "description": "Status of the service request",
-      "provider": "carto",
-      "domain": "phl.carto.com",
-      "dataset": "properties_not_reported_2016",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "properties_not_reported_2023",
       "chartType": "pie",
       "groupBy": "status"
     }
@@ -64,13 +64,14 @@ download: https://www.opendataphilly.org/dataset/large-commercial-building-energ
     {
       "title": "311 Service and Information Requests ",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "requested_datetime desc",
-      "dataset": "properties_not_reported_2016",
+      "dataset": "properties_not_reported_2023",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

@@ -16,8 +16,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Total Number of All Requests",
       "description": "Count of all 311 service requests and information requests.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "callout",
       "aggregateFunction": "count",
@@ -27,8 +27,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Service Requests vs Information Requests",
       "description": "Compare the amount of Information Requests and Service Requests. Select either section of the pie chart to filter all other charts and the data table.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "pie",
       "groupBy": "CASE WHEN service_name = 'Information Request' THEN 'Information Request' ELSE 'Service Request' END",
@@ -42,8 +42,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Requested Date",
       "description": "View how request volume has changed over time. Select a time period to update the request summaries and filter all visualizations below.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', requested_datetime)",
@@ -54,8 +54,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Status",
       "description": "Compare the current status of service requests. Click a status to filter the visualizations and data table.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "bar",
       "groupBy": "status"
@@ -63,12 +63,12 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Zip Code",
       "description": "See the location of requests from across the city. Select a ZIP code to filter the visualizations and data table.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "choropleth",
       "groupBy": "zipcode",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code"
     }
@@ -77,8 +77,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Service Types",
       "description": "Browse the different kinds of service request types. Click a request type to filter the visualizations and data table.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "bar",
       "groupBy": "service_name"
@@ -88,8 +88,8 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
     {
       "title": "Agency Responsible",
       "description": "Find out which City departments handle each service type. Click a department to filter the visualizations and data table.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "public_cases_fc",
       "chartType": "bar",
       "groupBy": "agency_responsible"
@@ -100,13 +100,14 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543864d20583086178c4e9
       "title": "311 Service and Information Requests Table",
       "description": "View, search, and export all requests that match your selected filters.",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "requested_datetime desc",
       "dataset": "public_cases_fc",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator",
         "gdb_geomattr_data"

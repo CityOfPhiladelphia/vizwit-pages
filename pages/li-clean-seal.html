@@ -11,8 +11,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca725c4ae4cd66d3ff
     {
       "title": "Work Order Completed Date",
       "description": "When the work order was completed.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "clean_seal",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', workordercompleteddate)",
@@ -21,19 +21,19 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca725c4ae4cd66d3ff
         {
           "field": "workordercompleteddate",
           "expression": {
-          "type": "is not",
+            "type": "is not",
             "value": null
-         }
-       }
-     ]
-  }
-],
+          }
+        }
+      ]
+    }
+  ],
   [
     {
       "title": "Clean & Seal Review Status",
       "description": "The status of the Clean & Seal work order.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "clean_seal",
       "chartType": "pie",
       "groupBy": "workorderstatus"
@@ -41,8 +41,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca725c4ae4cd66d3ff
     {
       "title": "Case Priority",
       "description": "The L&I priority level for each violation found.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "clean_seal",
       "chartType": "pie",
       "groupBy": "casepriority",
@@ -52,28 +52,28 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca725c4ae4cd66d3ff
           "expression": {
             "type": "is not",
             "value": null
-         }
-       }
-     ]
+          }
+        }
+      ]
     }
   ],
   [
     {
-      "title":  "Census Tract",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Census Tract",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "clean_seal",
       "chartType": "choropleth",
       "groupBy": "censustract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "name10_padded"
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "tractce"
     },
     {
       "title": "Owner Name",
       "description": "Current owner of the property",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "clean_seal",
       "chartType": "bar",
       "groupBy": "opa_owner"
@@ -83,13 +83,14 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543ca725c4ae4cd66d3ff
     {
       "title": "Clean and Seals",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "casecompleteddate desc",
       "dataset": "clean_seal",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

@@ -11,21 +11,21 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543865f20583086178c4ee
 [
   [
     {
-      "title":  "Census Tract",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Census Tract",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "chartType": "choropleth",
       "groupBy": "census_tract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "name10_padded"
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "name"
     },
     {
       "title": "Number of Properties by Zoning",
       "description": "Determines the acceptable uses of the property (commercial, residential, etc.)",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "chartType": "bar",
       "groupBy": "zoning"
@@ -34,26 +34,26 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543865f20583086178c4ee
   [
     {
       "title": "Number of Properties by Category Code Description",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "chartType": "bar",
       "groupBy": "category_code_description"
     }
   ],
   [
-     {
+    {
       "title": "Number of Properties by Owner 1",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "chartType": "bar",
       "groupBy": "owner_1"
     },
     {
       "title": "Number of Properties by Year Built",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "chartType": "bar",
       "groupBy": "year_built"
@@ -63,13 +63,14 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5543865f20583086178c4ee
     {
       "title": "Properties",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "opa_properties_public",
       "order": "recording_date desc nulls last",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

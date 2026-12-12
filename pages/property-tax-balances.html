@@ -12,8 +12,8 @@ download: https://www.opendataphilly.org/dataset/property-tax-balances
     {
       "title": "Sum of Totals by Tax Period",
       "description": "Determines the acceptable uses of the property (commercial, residential, etc.)",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "real_estate_tax_balances",
       "chartType": "bar",
       "aggregateFunction": "sum",
@@ -21,10 +21,10 @@ download: https://www.opendataphilly.org/dataset/property-tax-balances
       "groupBy": "tax_period"
     },
     {
-      "title":  "Owner",
+      "title": "Owner",
       "description": "Property owner",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "real_estate_tax_balances",
       "chartType": "bar",
       "groupBy": "owner"
@@ -34,12 +34,13 @@ download: https://www.opendataphilly.org/dataset/property-tax-balances
     {
       "title": "Property Tax Balances",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "real_estate_tax_balances",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

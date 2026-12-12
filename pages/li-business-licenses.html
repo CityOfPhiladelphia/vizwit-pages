@@ -17,8 +17,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865a20583086178c4e
     {
       "title": "Issue Date",
       "description": "The date the license was issued.",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "business_licenses",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', initialissuedate)",
@@ -29,8 +29,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865a20583086178c4e
     {
       "title": "License Type",
       "description": "The type of license",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "business_licenses",
       "chartType": "bar",
       "groupBy": "licensetype"
@@ -38,8 +38,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865a20583086178c4e
     {
       "title": "License Status",
       "description": "License Status",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "business_licenses",
       "chartType": "pie",
       "groupBy": "licensestatus"
@@ -49,35 +49,36 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543865a20583086178c4e
     {
       "title": "Legal Entity Type",
       "description": "",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "business_licenses",
       "chartType": "pie",
       "groupBy": "legalentitytype"
     },
     {
-      "title":  "Census Tract",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Census Tract",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "violations",
       "chartType": "choropleth",
       "groupBy": "censustract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "name10_padded"
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "tractce"
     }
   ],
   [
     {
       "title": "Business Licenses",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "mostrecentissuedate desc",
       "dataset": "business_licenses",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

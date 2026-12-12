@@ -15,13 +15,13 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
 [
   [
     {
-      "title":  "Percentage of screened children with blood lead levels ≥ 5 micrograms per deciliter",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Percentage of screened children with blood lead levels ≥ 5 micrograms per deciliter",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
       "groupBy": "zip_code",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
       "valueField": "max(perc_5plus)"
@@ -29,42 +29,41 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
   ],
   [
     {
-      "title":  "Number of screened children with blood lead levels ≥ 5 micrograms per deciliter",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Number of screened children with blood lead levels ≥ 5 micrograms per deciliter",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
       "groupBy": "zip_code",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
       "valueField": "max(num_bll_5plus)"
     },
     {
-      "title":  "Total number of children younger than 6 screened",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Total number of children younger than 6 screened",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
       "groupBy": "zip_code",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+zip_codes&format=geojson",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
       "valueField": "max(num_screen)"
-
     }
   ],
   [
     {
       "title": "Childhood Lead Levels By Zip Code",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "perc_5plus desc nulls last",
       "dataset": "child_blood_lead_levels_by_zip",
-      "columnsToHide":
-      [
+      "columnsToHide": [
         "cartodb_id",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

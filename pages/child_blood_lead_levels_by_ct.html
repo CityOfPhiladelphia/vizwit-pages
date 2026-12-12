@@ -16,56 +16,55 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
 [
   [
     {
-      "title":  "Percentage of screened children with blood lead levels ≥ 5 micrograms per deciliter",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Percentage of screened children with blood lead levels ≥ 5 micrograms per deciliter",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
       "groupBy": "census_tract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "geoid10",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "geoid",
       "valueField": "max(perc_5plus)"
     }
   ],
   [
     {
-      "title":  "Number of screened children with blood lead levels ≥ 5 micrograms per deciliter",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Number of screened children with blood lead levels ≥ 5 micrograms per deciliter",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
       "groupBy": "census_tract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "geoid10",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "geoid",
       "valueField": "max(num_bll_5plus)"
     },
     {
-      "title":  "Total number of children younger than 6 screened",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Total number of children younger than 6 screened",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
       "groupBy": "census_tract",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+census_tracts_2010&format=geojson",
-      "boundariesLabel": "namelsad10",
-      "boundariesId": "geoid10",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "geoid",
       "valueField": "max(num_screen)"
-
     }
   ],
   [
     {
       "title": "Childhood Lead Levels By Census Tract",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "order": "perc_5plus desc nulls last",
       "dataset": "child_blood_lead_levels_by_ct",
-      "columnsToHide":
-      [
+      "columnsToHide": [
         "cartodb_id",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]

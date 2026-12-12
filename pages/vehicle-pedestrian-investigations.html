@@ -8,9 +8,10 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/571787614fc865407e3cf2b
 ---
 [
   [
-    { "title":"Number of Investigations by Date/Time",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+    {
+      "title": "Number of Investigations by Date/Time",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "datetime",
       "groupBy": "date_trunc('month', datetimeoccur)",
@@ -19,45 +20,45 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/571787614fc865407e3cf2b
   ],
   [
     {
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "bar",
       "groupBy": "weekday"
     },
     {
-      "title":"Numberof Investigations by Police District",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "title": "Numberof Investigations by Police District",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "choropleth",
       "groupBy": "districtoccur",
-      "boundaries": "https://phl.carto.com/api/v2/sql?q=select+*+from+police_districts&format=geojson",
-      "boundariesLabel": "dist_num",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=boundaries_district",
+      "boundariesLabel": "dist_numc",
       "boundariesId": "dist_numc"
     }
   ],
   [
     {
       "title": "Race",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "pie",
       "groupBy": "race"
     },
     {
       "title": "Gender",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "pie",
       "groupBy": "gender"
     },
     {
       "title": "Stop Type",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "chartType": "pie",
       "groupBy": "stoptype"
@@ -67,13 +68,14 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/571787614fc865407e3cf2b
     {
       "title": "Vehicle and Pedestrian Investigations",
       "chartType": "table",
-      "provider": "carto",
-      "domain": "phl.carto.com",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "car_ped_stops",
       "order": "datetimeoccur desc",
       "columnsToHide": [
         "cartodb_id",
         "objectid",
+        "shape",
         "the_geom",
         "the_geom_webmercator"
       ]
