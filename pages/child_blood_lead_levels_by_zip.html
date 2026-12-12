@@ -20,11 +20,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
-      "groupBy": "zip_code",
+      "labelField": "zip_code",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
-      "valueField": "max(perc_5plus)"
+      "valueField": "perc_5plus"
     }
   ],
   [
@@ -34,11 +34,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
-      "groupBy": "zip_code",
+      "labelField": "zip_code",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
-      "valueField": "max(num_bll_5plus)"
+      "valueField": "num_bll_5plus"
     },
     {
       "title": "Total number of children younger than 6 screened",
@@ -46,11 +46,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_zip",
       "chartType": "choropleth",
-      "groupBy": "zip_code",
+      "labelField": "zip_code",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
-      "valueField": "max(num_screen)"
+      "valueField": "num_screen"
     }
   ],
   [
@@ -63,6 +63,7 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "dataset": "child_blood_lead_levels_by_zip",
       "columnsToHide": [
         "cartodb_id",
+        "objectid",
         "shape",
         "the_geom",
         "the_geom_webmercator"

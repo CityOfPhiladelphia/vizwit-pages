@@ -21,11 +21,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
-      "groupBy": "census_tract",
+      "labelField": "census_tract",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
       "boundariesLabel": "namelsad",
       "boundariesId": "geoid",
-      "valueField": "max(perc_5plus)"
+      "valueField": "perc_5plus"
     }
   ],
   [
@@ -35,11 +35,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
-      "groupBy": "census_tract",
+      "labelField": "census_tract",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
       "boundariesLabel": "namelsad",
       "boundariesId": "geoid",
-      "valueField": "max(num_bll_5plus)"
+      "valueField": "num_bll_5plus"
     },
     {
       "title": "Total number of children younger than 6 screened",
@@ -47,11 +47,11 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "child_blood_lead_levels_by_ct",
       "chartType": "choropleth",
-      "groupBy": "census_tract",
+      "labelField": "census_tract",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
       "boundariesLabel": "namelsad",
       "boundariesId": "geoid",
-      "valueField": "max(num_screen)"
+      "valueField": "num_screen"
     }
   ],
   [
@@ -64,6 +64,7 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/594d26988d68a4593a61bcf
       "dataset": "child_blood_lead_levels_by_ct",
       "columnsToHide": [
         "cartodb_id",
+        "objectid",
         "shape",
         "the_geom",
         "the_geom_webmercator"

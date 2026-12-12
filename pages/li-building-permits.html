@@ -70,10 +70,7 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "permits",
       "chartType": "bar",
-      "groupBy": "council_district",
-      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=council_districts_2024",
-      "boundariesLabel": "district",
-      "boundariesId": "district"
+      "groupBy": "council_district"
     },
     {
       "title": "By type of work",
@@ -102,7 +99,8 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "permits",
       "chartType": "bar",
-      "groupBy": "opa_owner"
+      "groupBy": "opa_owner",
+      "limit": 100
     }
   ],
   [
