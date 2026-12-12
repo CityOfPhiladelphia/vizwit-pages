@@ -1,0 +1,76 @@
+---
+title: City of Philadelphia Data Visualizations
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }}</title>
+
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Arimo:400,700,400italic">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cityofphiladelphia.github.io/vizwit/styles/main.css">
+    <style>
+      .viz-list {
+        margin-top: 24px;
+        margin-bottom: 48px;
+      }
+      .viz-list .list-group-item {
+        padding: 16px 20px;
+      }
+      .viz-list .list-group-item-heading {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .viz-list .viz-path {
+        font-size: 12px;
+        color: #777;
+        font-weight: 400;
+        margin-left: 8px;
+      }
+      .viz-list .list-group-item-text {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager [phila.gov] -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WSZ3MTE825"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WSZ3MTE825');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <div class="header-container">
+      <div class="container" id="page-header">
+        <div class="row">
+          <div class="col-sm-12">
+            <h1 class="title">{{ page.title }}</h1>
+            <p class="description">Interactive visualizations of City of Philadelphia public datasets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container viz-list">
+      <div class="list-group">
+        {% assign viz_pages = site.pages | where: "layout", "default" | sort: "title" %}
+        {% for p in viz_pages %}
+          <a href=".{{ p.url }}" class="list-group-item">
+            <h4 class="list-group-item-heading">
+              {{ p.title | default: p.name }}
+              <span class="viz-path">{{ p.url }}</span>
+            </h4>
+            {% if p.description %}
+              <p class="list-group-item-text">{{ p.description | strip_html | strip_newlines | truncate: 240 }}</p>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
