@@ -44,7 +44,7 @@ metadata: http://metadata.phila.gov/#home/datasetdetails/5a04b8d39202605970a7457
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "rtt_summary",
       "chartType": "choropleth",
-      "groupBy": "zip_code",
+      "groupBy": "LEFT(zip_code, 5)",
       "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
       "boundariesLabel": "code",
       "boundariesId": "code",
