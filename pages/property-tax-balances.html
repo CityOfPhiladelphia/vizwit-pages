@@ -1,88 +1,88 @@
 ---
 title: Property Tax Balances
 description: |
-  <p>Property tax balances dating from 1972 to present. Includes balances
-      owed and credits/overpayments. Each row represents a tax period (year)
-      for a particular parcel. 2016 balances are for bills that are being
-      sent out in December </p>
+  <p>Aggregated real estate property tax balances by ZIP code, City Council district,
+      and census tract, including principal, interest, penalty, other charges,
+      total balance, average balance, and property counts.</p>
 download: https://www.opendataphilly.org/dataset/property-tax-balances
 ---
 [
   [
     {
-      "title": "Sum of Totals by Tax Period",
-      "description": "Total property tax balances (owed and credits/overpayments) by tax period, excluding $0 balances.",
+      "title": "Total Balance by ZIP Code",
+      "description": "Total property tax balance owed by ZIP code. Select a ZIP code to filter the ZIP code table below.",
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
-      "dataset": "real_estate_tax_balances",
-      "chartType": "bar",
-      "aggregateFunction": "sum",
-      "aggregateField": "total",
-      "groupBy": "tax_period",
-      "baseFilters": [
-        {
-          "field": "total",
-          "expression": {
-            "type": "is not",
-            "value": null
-          }
-        },
-        {
-          "field": "total",
-          "expression": {
-            "type": "!=",
-            "value": 0
-          }
-        }
-      ]
+      "dataset": "real_estate_tax_balances_zip_code",
+      "chartType": "choropleth",
+      "labelField": "zip_code",
+      "valueField": "balance",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=zipcodes_poly",
+      "boundariesLabel": "code",
+      "boundariesId": "code"
     },
     {
-      "title": "Owner",
-      "description": "Property owners with non-zero tax balances.",
+      "title": "Total Balance by Council District",
+      "description": "Total property tax balance owed by City Council district. Select a district to filter the district bar chart.",
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
-      "dataset": "real_estate_tax_balances",
+      "dataset": "real_estate_tax_balances_council_district",
+      "chartType": "choropleth",
+      "labelField": "council_district",
+      "valueField": "balance",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=council_districts_2024",
+      "boundariesLabel": "district",
+      "boundariesId": "district"
+    }
+  ],
+  [
+    {
+      "title": "Total Balance by Census Tract",
+      "description": "Total property tax balance owed by 2020 census tract. Select a tract to filter the census tract table below.",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "real_estate_tax_balances_census_tract",
+      "chartType": "choropleth",
+      "labelField": "census_tract",
+      "valueField": "balance",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=census_tracts_2020",
+      "boundariesLabel": "namelsad",
+      "boundariesId": "geoid"
+    },
+    {
+      "title": "Properties with Balances by Council District",
+      "description": "Number of properties with tax balances in each City Council district.",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "real_estate_tax_balances_council_district",
       "chartType": "bar",
-      "groupBy": "owner",
-      "limit": 100,
-      "baseFilters": [
-        {
-          "field": "total",
-          "expression": {
-            "type": "is not",
-            "value": null
-          }
-        },
-        {
-          "field": "total",
-          "expression": {
-            "type": "!=",
-            "value": 0
-          }
-        },
-        {
-          "field": "owner",
-          "expression": {
-            "type": "is not",
-            "value": null
-          }
-        }
+      "labelField": "council_district",
+      "valueField": "num_props"
+    }
+  ],
+  [
+    {
+      "title": "Property Tax Balances by ZIP Code",
+      "chartType": "table",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "real_estate_tax_balances_zip_code",
+      "order": "balance desc",
+      "columnsToHide": [
+        "objectid"
       ]
     }
   ],
   [
     {
-      "title": "Property Tax Balances",
+      "title": "Property Tax Balances by Census Tract",
       "chartType": "table",
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
-      "dataset": "real_estate_tax_balances",
+      "dataset": "real_estate_tax_balances_census_tract",
+      "order": "balance desc",
       "columnsToHide": [
-        "cartodb_id",
-        "objectid",
-        "shape",
-        "the_geom",
-        "the_geom_webmercator"
+        "objectid"
       ]
     }
   ]
