@@ -1,0 +1,90 @@
+---
+title: Crime Incidents 2006 - Present
+description: |
+  <p>PA dataset of the crimes in Philadelphia documented by the City's police department, showing NIBRS codes, offense type, 
+    most serious offense and addresses rounded to the hundred block. The dataset includes Group A offenses (serious crimes like 
+    homicide, robbery, arson, etc) and more minor “arrest only” Group B categories (i.e. DUI, trespassing, etc).</p>
+download: https://data-phl.opendata.arcgis.com/datasets/580ca9a9d2974d199708b3c76a1764c3/explore?location=39.952466%2C-75.162797%2C18
+metadata: https://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8e/representationdetails/69b4511f9a4348fe17c9c60f/
+---
+[
+  [
+    {
+      "title": "Dispatch Date",
+      "description": "The date and time that the officer was dispatched to the scene.",
+      "chartType": "datetime",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "crime_offenses_groupa_groupb",
+      "groupBy": "date_trunc('month', dispatch_date_time)",
+      "triggerField": "dispatch_date",
+      "baseFilters": [
+        {
+          "field": "dispatch_date_time",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "title": "Location (block)",
+      "description": "Location of incidents generalized by street block",
+      "chartType": "bar",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "crime_offenses_groupa_groupb",
+      "groupBy": "location_block",
+      "limit": 100
+    },
+    {
+      "title": "Police District",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "crime_offenses_groupa_groupb",
+      "chartType": "choropleth",
+      "groupBy": "dc_dist",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=boundaries_district",
+      "boundariesLabel": "dist_numc",
+      "boundariesId": "dist_numc"
+    }
+  ],
+  [
+    {
+      "title": "General Crime Category",
+      "description": "Description of the generalized crime code",
+      "chartType": "bar",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "crime_offenses_groupa_groupb",
+      "groupBy": "text_general_code"
+    }
+  ],
+  [
+    {
+      "title": "Crime Incidents",
+      "chartType": "table",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "crime_offenses_groupa_groupb",
+      "order": "dispatch_date_time desc",
+      "columnsToHide": [
+        "objectid",
+        "shape",
+        "gdb_geomattr_data"
+      ],
+      "baseFilters": [
+        {
+          "field": "dispatch_date_time",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        }
+      ]
+    }
+  ]
+]
