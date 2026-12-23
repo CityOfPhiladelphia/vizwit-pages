@@ -1,7 +1,7 @@
 ---
 title: Crime Offenses 2021 - Present
 description: |
-  <p>PA dataset of the crimes in Philadelphia documented by the City's police department, showing NIBRS codes, offense type, 
+  <p>A dataset of the crimes in Philadelphia documented by the City's police department, showing NIBRS codes, offense type, 
     most serious offense and addresses rounded to the hundred block. The dataset includes Group A offenses (serious crimes like 
     homicide, robbery, arson, etc) and more minor “arrest only” Group B categories (i.e. DUI, trespassing, etc).</p>
 download: https://data-phl.opendata.arcgis.com/datasets/580ca9a9d2974d199708b3c76a1764c3/explore?location=39.952466%2C-75.162797%2C18
@@ -60,7 +60,7 @@ metadata: https://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f
       "provider": "sql",
       "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
       "dataset": "crime_offenses_groupa_groupb",
-      "groupBy": "text_general_code"
+      "groupBy": "offense_description"
     }
   ],
   [
