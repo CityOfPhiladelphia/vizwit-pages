@@ -1,0 +1,90 @@
+---
+title: Crime Incidents Part 1 & 2 ARCHIVE 1/1/2066 to 3/31/2021
+description: |
+  <p>Crime incidents from the Philadelphia Police Department from 1/1/2006 - 3/31/2021. Part I crimes include violent offenses 
+    such as aggravated assault, rape, arson, among others. Part II crimes include simple assault, prostitution, gambling, fraud, 
+    and other non-violent offenses.</p>
+download: https://data-phl.opendata.arcgis.com/datasets/9c1f062db7604c01bb6e0f46952cb97e/explore?location=40.006483%2C-75.118274%2C11
+metadata: https://metadata.phila.gov/#home/datasetdetails/5543868920583086178c4f8e/representationdetails/6a47c204b32ca909efda476b/
+---
+[
+  [
+    {
+      "title": "Dispatch Date",
+      "description": "The date and time that the officer was dispatched to the scene.",
+      "chartType": "datetime",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "incidents_part1_part2_archived",
+      "groupBy": "date_trunc('month', dispatch_date_time)",
+      "triggerField": "dispatch_date",
+      "baseFilters": [
+        {
+          "field": "dispatch_date_time",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "title": "Location (block)",
+      "description": "Location of incidents generalized by street block",
+      "chartType": "bar",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "incidents_part1_part2_archived",
+      "groupBy": "location_block",
+      "limit": 100
+    },
+    {
+      "title": "Police District",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "incidents_part1_part2_archived",
+      "chartType": "choropleth",
+      "groupBy": "dc_dist",
+      "boundaries": "https://api-prod.phila.gov/databridge-api/v1/get?table=boundaries_district",
+      "boundariesLabel": "dist_numc",
+      "boundariesId": "dist_numc"
+    }
+  ],
+  [
+    {
+      "title": "General Crime Category",
+      "description": "Description of the generalized crime code",
+      "chartType": "bar",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "incidents_part1_part2_archived",
+      "groupBy": "text_general_code"
+    }
+  ],
+  [
+    {
+      "title": "Crime Incidents",
+      "chartType": "table",
+      "provider": "sql",
+      "endpoint": "https://api-prod.phila.gov/databridge-api/v1/get",
+      "dataset": "incidents_part1_part2_archived",
+      "order": "dispatch_date_time desc",
+      "columnsToHide": [
+        "objectid",
+        "shape",
+        "gdb_geomattr_data"
+      ],
+      "baseFilters": [
+        {
+          "field": "dispatch_date_time",
+          "expression": {
+            "type": "is not",
+            "value": null
+          }
+        }
+      ]
+    }
+  ]
+]
